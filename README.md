@@ -1,5 +1,8 @@
 # Vyper (Snekplate)
 
+> **Alpha software.** This plugin is not on the JetBrains Marketplace and has no releases yet.
+> Expect rough edges and breaking changes.
+
 Vyper syntax highlighting, hover documentation, Go to Definition and Find Usages
 for `.vy` and `.vyi` files in IntelliJ Platform IDEs 2026.1+.
 [Snekplate](https://github.com/franfrandev/snekplate) resolves references within one file at a time.
@@ -7,8 +10,10 @@ for `.vy` and `.vyi` files in IntelliJ Platform IDEs 2026.1+.
 ## Install
 
 1. Install **LSP4IJ** from the JetBrains Marketplace.
-2. Open **Settings → Plugins → ⚙ → Install Plugin from Disk** and select the plugin ZIP.
-3. Open a Vyper file. If prompted, accept the Snekplate installation.
+2. Download the plugin ZIP from the latest successful [CI run](https://github.com/franfrandev/intellij-snekplate/actions/workflows/ci.yml)
+   (under **Artifacts**; requires a GitHub sign-in), or build it with `./gradlew buildPlugin`.
+3. Open **Settings → Plugins → ⚙ → Install Plugin from Disk** and select the ZIP.
+4. Open a Vyper file. If prompted, accept the Snekplate installation.
 
 The plugin downloads the Snekplate 0.1.0 release archive for your platform from
 GitHub and checks it against a SHA-256 checksum pinned in the plugin before extracting it.
@@ -50,9 +55,3 @@ Replace the [Linux binary and notices](src/main/resources/server/) and update
 the installer’s 12-character SHA-256 prefix to match the new binary.
 
 [Vyper logo](https://github.com/vyperlang/vyper/blob/master/docs/_static/logo.svg) resized under [Apache 2.0](src/main/resources/META-INF/vyper-LICENSE.txt).
-
-## Releasing
-
-Set `version` in `build.gradle`, commit, then push a matching tag, for example
-`git tag v0.2.0 && git push origin v0.2.0`. The release workflow checks that the tag matches the version,
-runs the tests and attaches the plugin ZIP and its SHA-256 checksum to a GitHub release.

@@ -2,7 +2,7 @@
     <id>dev.franfran.snekplate</id>
     <name>Vyper (Snekplate)</name>
     <vendor>franfrandev</vendor>
-    <description>Vyper navigation, documentation and semantic highlighting for .vy and .vyi files using Snekplate and LSP4IJ. Open a Vyper file to install Snekplate through LSP4IJ or configure an existing executable under Vyper (Snekplate).</description>
+    <description>Alpha. Vyper navigation, documentation and semantic highlighting for .vy and .vyi files using Snekplate and LSP4IJ. Open a Vyper file to install Snekplate through LSP4IJ or configure an existing executable under Vyper (Snekplate).</description>
     <depends>com.intellij.modules.platform</depends>
     <depends>com.redhat.devtools.lsp4ij</depends>
 
