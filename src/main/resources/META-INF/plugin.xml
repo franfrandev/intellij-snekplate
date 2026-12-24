@@ -12,6 +12,7 @@
         <lang.parserDefinition language="Vyper" implementationClass="dev.franfran.snekplate.VyperParserDefinition"/>
         <lang.syntaxHighlighterFactory language="Vyper" implementationClass="dev.franfran.snekplate.VyperHighlighterFactory"/>
         <lang.fileViewProviderFactory language="Vyper" implementationClass="com.redhat.devtools.lsp4ij.features.semanticTokens.viewProvider.LSPSemanticTokensStructurelessFileViewProviderFactory"/>
+        <targetElementEvaluator language="Vyper" implementationClass="dev.franfran.snekplate.VyperTargetElementEvaluator"/>
         <lang.commenter language="Vyper" implementationClass="dev.franfran.snekplate.VyperCommenter"/>
         <applicationConfigurable parentId="language" id="dev.franfran.snekplate.settings"
                                  displayName="Vyper (Snekplate)" instance="dev.franfran.snekplate.SnekplateSettings"/>
