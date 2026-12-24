@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Download the pinned Snekplate release archives
+        run: |
+          version=$(grep -oP 'VERSION = "\K[^"]+' src/main/java/dev/franfran/snekplate/SnekplateRelease.java)
+          mkdir -p release
+          gh release download "v$version" --repo franfrandev/snekplate --pattern '*.zip' --dir release
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: ./gradlew test buildPlugin -PreleaseDir="$PWD/release"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: intellij-snekplate
+          path: build/distributions/*.zip
+          if-no-files-found: error
