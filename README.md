@@ -50,3 +50,9 @@ Replace the [Linux binary and notices](src/main/resources/server/) and update
 the installer’s 12-character SHA-256 prefix to match the new binary.
 
 [Vyper logo](https://github.com/vyperlang/vyper/blob/master/docs/_static/logo.svg) resized under [Apache 2.0](src/main/resources/META-INF/vyper-LICENSE.txt).
+
+## Releasing
+
+Set `version` in `build.gradle`, commit, then push a matching tag, for example
+`git tag v0.2.0 && git push origin v0.2.0`. The release workflow checks that the tag matches the version,
+runs the tests and attaches the plugin ZIP and its SHA-256 checksum to a GitHub release.
