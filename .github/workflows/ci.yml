@@ -23,8 +23,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - run: ./gradlew test buildPlugin -PreleaseDir="$PWD/release"
+      # Upload the plugin ZIP as-is, so the download installs directly from disk.
       - uses: actions/upload-artifact@v7
         with:
-          name: intellij-snekplate
-          path: build/distributions/*.zip
+          path: build/distributions/intellij-snekplate-*.zip
+          archive: false
           if-no-files-found: error
