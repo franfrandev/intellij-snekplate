@@ -1,0 +1,52 @@
+# Vyper (Snekplate)
+
+Vyper syntax highlighting, hover documentation, Go to Definition and Find Usages
+for `.vy` and `.vyi` files in IntelliJ Platform IDEs 2026.1+.
+[Snekplate](https://github.com/franfrandev/snekplate) resolves references within one file at a time.
+
+## Install
+
+1. Install **LSP4IJ** from the JetBrains Marketplace.
+2. Open **Settings → Plugins → ⚙ → Install Plugin from Disk** and select the plugin ZIP.
+3. Open a Vyper file. If prompted, accept the Snekplate installation.
+
+The plugin downloads the Snekplate 0.1.0 release archive for your platform from
+GitHub and checks it against a SHA-256 checksum pinned in the plugin before extracting it.
+Releases exist for x86-64 and ARM64 on Linux, macOS and Windows. On other platforms,
+build Snekplate yourself and set its path in Settings.
+
+## Which Snekplate runs?
+
+**The plugin pins its managed version and never checks for updates.**
+It looks for Snekplate in this order.
+
+1. The executable set in **Settings → Vyper (Snekplate)**.
+2. `snekplate` on the IDE’s `PATH`.
+3. The copy installed by the plugin.
+
+To use a newer build, enter its absolute executable path in Settings, apply
+and restart Snekplate in LSP4IJ. Clear the field to restore automatic selection.
+
+## Development
+
+Use JDK 21. Run `./gradlew runIde` to launch a sandbox with LSP4IJ 0.31.0,
+`./gradlew buildPlugin` to create the ZIP in `build/distributions/`, or `./gradlew test`
+to run the installer tests. Add `-PreleaseDir=<folder>` to also check the pinned
+checksums against downloaded release archives.
+
+**Updating the pinned release:** change `VERSION` and the `SHA256` map in
+`SnekplateRelease.java` to the new release's `.sha256` values.
+
+**Test local server changes** in the sandbox IDE, which has its own settings.
+
+1. Run `cargo build --release --locked` in the Snekplate repository.
+2. In the sandbox’s **Settings → Vyper (Snekplate)**, enter the absolute path
+   to `target/release/snekplate` (`snekplate.exe` on Windows).
+3. After each rebuild, restart Snekplate in LSP4IJ. Rebuilding the plugin alone
+   does not update the server.
+
+To update the pinned builds, change `REVISION` in [SnekplateInstaller.java](src/main/java/dev/franfran/snekplate/SnekplateInstaller.java).
+Replace the [Linux binary and notices](src/main/resources/server/) and update
+the installer’s 12-character SHA-256 prefix to match the new binary.
+
+[Vyper logo](https://github.com/vyperlang/vyper/blob/master/docs/_static/logo.svg) resized under [Apache 2.0](src/main/resources/META-INF/vyper-LICENSE.txt).

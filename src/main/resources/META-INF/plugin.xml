@@ -1,0 +1,23 @@
+<idea-plugin>
+    <id>dev.franfran.snekplate</id>
+    <name>Vyper (Snekplate)</name>
+    <vendor>franfrandev</vendor>
+    <description>Vyper navigation, documentation and semantic highlighting for .vy and .vyi files using Snekplate and LSP4IJ. Open a Vyper file to install Snekplate through LSP4IJ or configure an existing executable under Vyper (Snekplate).</description>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.redhat.devtools.lsp4ij</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="Vyper" language="Vyper" extensions="vy;vyi"
+                  implementationClass="dev.franfran.snekplate.VyperFileType" fieldName="INSTANCE"/>
+        <lang.parserDefinition language="Vyper" implementationClass="dev.franfran.snekplate.VyperParserDefinition"/>
+        <lang.syntaxHighlighterFactory language="Vyper" implementationClass="dev.franfran.snekplate.VyperHighlighterFactory"/>
+        <lang.fileViewProviderFactory language="Vyper" implementationClass="com.redhat.devtools.lsp4ij.features.semanticTokens.viewProvider.LSPSemanticTokensStructurelessFileViewProviderFactory"/>
+        <lang.commenter language="Vyper" implementationClass="dev.franfran.snekplate.VyperCommenter"/>
+        <applicationConfigurable parentId="language" id="dev.franfran.snekplate.settings"
+                                 displayName="Vyper (Snekplate)" instance="dev.franfran.snekplate.SnekplateSettings"/>
+    </extensions>
+    <extensions defaultExtensionNs="com.redhat.devtools.lsp4ij">
+        <server id="snekplate" name="Snekplate" factoryClass="dev.franfran.snekplate.SnekplateFactory"/>
+        <languageMapping language="Vyper" languageId="vyper" serverId="snekplate"/>
+    </extensions>
+</idea-plugin>
