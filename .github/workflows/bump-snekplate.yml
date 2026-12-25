@@ -1,0 +1,95 @@
+name: Bump Snekplate
+
+# Opens a pull request that pins the newest Snekplate release, after checking its
+# archives against their checksums and running the plugin tests on them.
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: bump-snekplate
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    env:
+      # Pull requests opened with the default token start no workflows, so CI only runs
+      # on them when this secret holds a token with contents and pull request access.
+      GH_TOKEN: ${{ secrets.SNEKPLATE_BUMP_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.SNEKPLATE_BUMP_TOKEN || github.token }}
+
+      - name: Find a newer release
+        id: release
+        run: |
+          # Every Snekplate release is a pre-release, which `releases/latest` skips.
+          tag=$(gh release list --repo franfrandev/snekplate --exclude-drafts --limit 1 \
+            --json tagName --jq '.[0].tagName')
+          version=${tag#v}
+          pinned=$(python3 scripts/bump_snekplate.py current)
+          branch="bump/snekplate-v$version"
+          newest=$(printf '%s\n%s\n' "$pinned" "$version" | sort -V | tail -n 1)
+          if [ -z "$tag" ] || [ "$version" = "$pinned" ] || [ "$newest" != "$version" ]; then
+            echo "Snekplate $pinned is pinned and $tag is the newest release."
+          elif git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "$branch already exists."
+          else
+            echo "Bumping Snekplate $pinned to $version."
+            {
+              echo "tag=$tag"
+              echo "version=$version"
+              echo "pinned=$pinned"
+              echo "branch=$branch"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download and verify the archives
+        if: steps.release.outputs.tag
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          gh release download "${{ steps.release.outputs.tag }}" --repo franfrandev/snekplate \
+            --pattern '*.zip' --pattern '*.sha256' --dir "$RUNNER_TEMP/release"
+          (cd "$RUNNER_TEMP/release" && sha256sum --check --strict ./*.sha256)
+          python3 scripts/bump_snekplate.py "${{ steps.release.outputs.version }}" "$RUNNER_TEMP/release"
+
+      - uses: actions/setup-java@v5
+        if: steps.release.outputs.tag
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v5
+        if: steps.release.outputs.tag
+
+      - name: Test the new pin against the published archives
+        if: steps.release.outputs.tag
+        run: ./gradlew test buildPlugin -PreleaseDir="$RUNNER_TEMP/release"
+
+      - name: Open the pull request
+        if: steps.release.outputs.tag
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+          PINNED: ${{ steps.release.outputs.pinned }}
+          BRANCH: ${{ steps.release.outputs.branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add README.md src/main/java/dev/franfran/snekplate/SnekplateRelease.java
+          git commit -m "Pin Snekplate $VERSION"
+          git push origin "$BRANCH"
+          url="https://github.com/franfrandev/snekplate/releases/tag/$TAG"
+          gh pr create --base main --head "$BRANCH" --title "Pin Snekplate $VERSION" --body "$(cat <<EOF
+          Pins [Snekplate $VERSION]($url), replacing $PINNED: \`VERSION\` and the \`SHA256\` map in \`SnekplateRelease.java\`, plus the version the README names.
+
+          Before opening this pull request, the workflow checked every archive against its \`.sha256\` file and ran \`./gradlew test buildPlugin\` with \`-PreleaseDir\` on the downloaded archives.
+          EOF
+          )"

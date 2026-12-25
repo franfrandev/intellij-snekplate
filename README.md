@@ -39,8 +39,16 @@ Use JDK 21. Run `./gradlew runIde` to launch a sandbox with LSP4IJ 0.31.0,
 to run the installer tests. Add `-PreleaseDir=<folder>` to also check the pinned
 checksums against downloaded release archives.
 
-**Updating the pinned release:** change `VERSION` and the `SHA256` map in
-`SnekplateRelease.java` to the new release's `.sha256` values.
+**Updating the pinned release:** the [Bump Snekplate](.github/workflows/bump-snekplate.yml)
+workflow runs daily and on demand. When Snekplate publishes a newer release, it checks
+the archives against their `.sha256` files, runs the tests on them and opens a
+`bump/snekplate-v<version>` pull request. To bump by hand, run
+`python3 scripts/bump_snekplate.py <version> <folder of the release's .sha256 files>`.
+
+The workflow needs either **Settings → Actions → General → Allow GitHub Actions to create
+and approve pull requests**, or a `SNEKPLATE_BUMP_TOKEN` secret holding a token with
+contents and pull request write access. Only with the secret does CI also run on the
+pull request it opens.
 
 **Test local server changes** in the sandbox IDE, which has its own settings.
 
