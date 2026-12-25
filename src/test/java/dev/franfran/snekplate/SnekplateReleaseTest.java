@@ -58,10 +58,11 @@ class SnekplateReleaseTest {
     @Test
     void pinsAChecksumForEveryTarget() {
         assertEquals(6, SnekplateRelease.SHA256.size());
+        String tag = "v" + SnekplateRelease.VERSION;
         SnekplateRelease.SHA256.forEach((target, sha) -> {
             assertTrue(sha.matches("[0-9a-f]{64}"), target);
             assertTrue(SnekplateRelease.url(target).toString()
-                    .endsWith("/v0.1.0/snekplate-v0.1.0-" + target + ".zip"), target);
+                    .endsWith("/" + tag + "/snekplate-" + tag + "-" + target + ".zip"), target);
         });
     }
 
@@ -131,13 +132,13 @@ class SnekplateReleaseTest {
         assertNoLeftovers();
     }
 
-    /** Run with -PreleaseDir=<folder of downloaded v0.1.0 ZIPs> to check the pins against the real assets. */
+    /** Run with -PreleaseDir=<folder of the pinned release's ZIPs> to check the pins against the real assets. */
     @Test
     @EnabledIfSystemProperty(named = "snekplate.releaseDir", matches = ".+")
     void pinsMatchPublishedArchives() throws IOException {
         Path dir = Path.of(System.getProperty("snekplate.releaseDir"));
         for (var e : SnekplateRelease.SHA256.entrySet()) {
-            Path archive = dir.resolve("snekplate-v0.1.0-" + e.getKey() + ".zip");
+            Path archive = dir.resolve("snekplate-v" + SnekplateRelease.VERSION + "-" + e.getKey() + ".zip");
             assertEquals(e.getValue(), SnekplateRelease.sha256(archive, NEVER), e.getKey());
             Path dest = tmp.resolve(e.getKey());
             SnekplateRelease.install(archive, e.getValue(), SnekplateRelease.executableName(e.getKey()), dest, NEVER);

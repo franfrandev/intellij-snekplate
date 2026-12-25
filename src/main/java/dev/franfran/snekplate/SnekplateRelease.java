@@ -20,16 +20,16 @@ import java.util.zip.ZipInputStream;
 
 /** The pinned Snekplate release: archive names, checksums and verified extraction. */
 final class SnekplateRelease {
-    static final String VERSION = "0.1.0";
+    static final String VERSION = "0.1.1";
 
-    /** SHA-256 of each published archive, from the v0.1.0 release's .sha256 files. */
+    /** SHA-256 of each published archive, from the v0.1.1 release's .sha256 files. */
     static final Map<String, String> SHA256 = Map.of(
-            "x86_64-unknown-linux-musl", "f737844edaf693969f00fca37d56ea585a5bf4b1dea453b43d0b572164b050bd",
-            "aarch64-unknown-linux-musl", "b9ccfa927c01b537ff47c9885809505b062119483378fd100b55b7993364c449",
-            "x86_64-apple-darwin", "b421819d48108628973bbf07da1984e1fe62c55fd563ef40c8440582faaad7b9",
-            "aarch64-apple-darwin", "eae9e435dea079b4f5cc77f2df5c82c071369817a45cd0b3357557ceee38ceb4",
-            "x86_64-pc-windows-msvc", "d5456311b8877b212516fb2cc7b084820a5bf08af35f4a73853749e7f6fd9605",
-            "aarch64-pc-windows-msvc", "0c6c7ae85a4f8857b4edefd4eade8378b40193a46ec5e21daee85b37e1cfad7c");
+            "x86_64-unknown-linux-musl", "775f0bfd2567ac70a2cd132ffcb7e0e25f885e0b79fc588570f89afeb188a79e",
+            "aarch64-unknown-linux-musl", "9ec92c186066657db256a5d495d4324f59a41a77369c3e35b41c2796d33b2108",
+            "x86_64-apple-darwin", "3845e21f0e3df5056ea6c570663a201f2124a0216ec76fee75b59afa97169e06",
+            "aarch64-apple-darwin", "d5522e31f2e21d8eaab205acec81ba1eade67b84f797240582377daa84b68dc3",
+            "x86_64-pc-windows-msvc", "f74186ecc3d0c09830602aa67aee7ad607736a924ac5767f9034fdedc97f0cc9",
+            "aarch64-pc-windows-msvc", "7c91b56c715ef0c9b745adf8014cdf9c9d37009a2b6c2ef9c2f3293f41c23236");
 
     private SnekplateRelease() {}
 
