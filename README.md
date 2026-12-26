@@ -22,15 +22,24 @@ build Snekplate yourself and set its path in Settings.
 
 ## Which Snekplate runs?
 
-**The plugin pins its managed version and never checks for updates.**
 It looks for Snekplate in this order.
 
 1. The executable set in **Settings → Vyper (Snekplate)**.
 2. `snekplate` on the IDE’s `PATH`.
 3. The copy installed by the plugin.
 
-To use a newer build, enter its absolute executable path in Settings, apply
-and restart Snekplate in LSP4IJ. Clear the field to restore automatic selection.
+**Managed release** in the same settings controls the third option.
+
+- **Automatic** runs the release pinned in the plugin. Once a day the plugin checks for a newer
+  stable release and offers to install it. It never offers a prerelease.
+- **A specific release** can be any published version for your platform, including older ones and
+  prereleases. The plugin keeps it and stops offering updates until you switch back to Automatic.
+
+Downloads from the list are checked against the SHA-256 checksum GitHub publishes for the archive.
+Restart Snekplate in LSP4IJ after changing the release.
+
+To use your own build, enter its absolute executable path in Settings, apply
+and restart Snekplate in LSP4IJ. Clear the field to return to the managed release.
 
 ## Development
 
