@@ -35,7 +35,8 @@ jobs:
           version=${tag#v}
           pinned=$(python3 scripts/bump_snekplate.py current)
           branch="bump/snekplate-v$version"
-          newest=$(printf '%s\n%s\n' "$pinned" "$version" | sort -V | tail -n 1)
+          # `sort -V` puts 0.1.0-alpha.4 after 0.1.0, but 0.1.0~alpha.4 before it.
+          newest=$(printf '%s\n%s\n' "$pinned" "$version" | sed 's/-/~/' | sort -V | tail -n 1 | sed 's/~/-/')
           if [ -z "$tag" ] || [ "$version" = "$pinned" ] || [ "$newest" != "$version" ]; then
             echo "Snekplate $pinned is pinned and $tag is the newest release."
           elif git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
