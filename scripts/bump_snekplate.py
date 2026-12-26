@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RELEASE = ROOT / "src/main/java/dev/franfran/snekplate/SnekplateRelease.java"
 README = ROOT / "README.md"
+SEMVER = r"\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?"
 VERSION = re.compile(r'(static final String VERSION = ")([^"]+)(";)')
 ENTRY = re.compile(r'("([\w-]+)", ")([0-9a-f]{64})(")')
 
@@ -39,7 +40,7 @@ def checksums(version: str, folder: Path) -> dict[str, str]:
 
 
 def bump(version: str, folder: Path) -> None:
-    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+    if not re.fullmatch(SEMVER, version):
         sys.exit(f"Not a release version: {version}")
     source = RELEASE.read_text(encoding="utf-8")
     old = current(source)
@@ -55,7 +56,7 @@ def bump(version: str, folder: Path) -> None:
     RELEASE.write_text(source, encoding="utf-8")
     readme = README.read_text(encoding="utf-8")
     readme, n = re.subn(
-        r"Snekplate \d+\.\d+\.\d+ release archive",
+        rf"Snekplate {SEMVER} release archive",
         f"Snekplate {version} release archive",
         readme,
     )
