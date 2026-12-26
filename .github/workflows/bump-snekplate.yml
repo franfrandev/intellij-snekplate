@@ -29,16 +29,20 @@ jobs:
       - name: Find a newer release
         id: release
         run: |
-          # Every Snekplate release is a pre-release, which `releases/latest` skips.
-          tag=$(gh release list --repo franfrandev/snekplate --exclude-drafts --limit 1 \
-            --json tagName --jq '.[0].tagName')
-          version=${tag#v}
           pinned=$(python3 scripts/bump_snekplate.py current)
+          # Follow prereleases only while one is pinned. After that, look past them for a stable release.
+          case "$pinned" in
+            *-*) releases='.' ;;
+            *) releases='map(select((.isPrerelease or (.tagName | contains("-"))) | not))' ;;
+          esac
+          tag=$(gh release list --repo franfrandev/snekplate --exclude-drafts --limit 100 \
+            --json tagName,isPrerelease --jq "$releases | .[0].tagName // empty")
+          version=${tag#v}
           branch="bump/snekplate-v$version"
           # `sort -V` puts 0.1.0-alpha.4 after 0.1.0, but 0.1.0~alpha.4 before it.
           newest=$(printf '%s\n%s\n' "$pinned" "$version" | sed 's/-/~/' | sort -V | tail -n 1 | sed 's/~/-/')
           if [ -z "$tag" ] || [ "$version" = "$pinned" ] || [ "$newest" != "$version" ]; then
-            echo "Snekplate $pinned is pinned and $tag is the newest release."
+            echo "Snekplate $pinned is pinned and the newest eligible release is ${tag:-missing}."
           elif git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
             echo "$branch already exists."
           else
