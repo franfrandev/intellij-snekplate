@@ -51,7 +51,8 @@ checksums against downloaded release archives.
 **Updating the pinned release:** the [Bump Snekplate](.github/workflows/bump-snekplate.yml)
 workflow runs daily and on demand. When Snekplate publishes a newer release, it checks
 the archives against their `.sha256` files, runs the tests on them and opens a
-`bump/snekplate-v<version>` pull request. To bump by hand, run
+`bump/snekplate-v<version>` pull request. It ignores prereleases once a stable
+release is pinned. To bump by hand, run
 `python3 scripts/bump_snekplate.py <version> <folder of the release's .sha256 files>`.
 
 The workflow needs either **Settings → Actions → General → Allow GitHub Actions to create
