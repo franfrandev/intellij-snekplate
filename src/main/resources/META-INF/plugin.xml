@@ -7,6 +7,7 @@
     <depends>com.redhat.devtools.lsp4ij</depends>
 
     <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="Snekplate Updates" displayType="BALLOON"/>
         <fileType name="Vyper" language="Vyper" extensions="vy;vyi"
                   implementationClass="dev.franfran.snekplate.VyperFileType" fieldName="INSTANCE"/>
         <lang.parserDefinition language="Vyper" implementationClass="dev.franfran.snekplate.VyperParserDefinition"/>

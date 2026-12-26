@@ -57,8 +57,16 @@ final class SnekplateRelease {
     }
 
     static URI url(String target) {
-        return URI.create("https://github.com/franfrandev/snekplate/releases/download/v" + VERSION
-                + "/snekplate-v" + VERSION + "-" + target + ".zip");
+        return url(VERSION, target);
+    }
+
+    static String archiveName(String version, String target) {
+        return "snekplate-v" + version + "-" + target + ".zip";
+    }
+
+    static URI url(String version, String target) {
+        return URI.create("https://github.com/franfrandev/snekplate/releases/download/v" + version
+                + "/" + archiveName(version, target));
     }
 
     static String sha256(Path file, Runnable checkCanceled) throws IOException {
