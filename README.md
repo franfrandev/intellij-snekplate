@@ -15,7 +15,7 @@ for `.vy` and `.vyi` files in IntelliJ Platform IDEs 2026.1+.
 3. Open **Settings → Plugins → ⚙ → Install Plugin from Disk** and select the ZIP.
 4. Open a Vyper file. If prompted, accept the Snekplate installation.
 
-The plugin downloads the Snekplate 0.1.1 release archive for your platform from
+The plugin downloads the Snekplate 0.1.0-alpha.4 release archive for your platform from
 GitHub and checks it against a SHA-256 checksum pinned in the plugin before extracting it.
 Releases exist for x86-64 and ARM64 on Linux, macOS and Windows. On other platforms,
 build Snekplate yourself and set its path in Settings.
